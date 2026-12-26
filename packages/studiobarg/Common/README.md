@@ -1,0 +1,3 @@
+# Common
+
+Shared Laravel kernel: interfaces, command/query buses, sidebar DTO/registry, locale middleware, and optional Eloquent creator trait. Install the Composer package from the monorepo export or an approved path repository. Provider discovery registers services; no project modules, tables or workers required. `php artisan vendor:publish --tag=common-config` for custom locales/settings. Legacy notification mutation routes are disabled by default; if explicitly enabled, submit a CSRF-protected POST as an authenticated web user. The consumer owns user and notification models. PHP 8.3+, Laravel 11/12 (isolated CI on 12).

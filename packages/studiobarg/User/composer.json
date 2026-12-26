@@ -1,0 +1,36 @@
+{
+    "name": "studiobarg/user",
+    "description": "Standalone DDD + Hexagonal Identity Core (Auth, OTP, Users, Profile) package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-permission": "^6.0",
+        "spatie/laravel-medialibrary": "^11.0",
+        "laravel/sanctum": "^4.0"
+    },
+    "suggest": {
+        "studiobarg/role-permission": "Enables RBAC roles and permissions for user administration.",
+        "studiobarg/notification": "Enables SMS and custom Notification channels for OTP and user emails."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\User\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\User\\Tests\\": "src/Tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\User\\Providers\\UserServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

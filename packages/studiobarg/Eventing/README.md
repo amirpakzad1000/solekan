@@ -1,0 +1,4 @@
+# Eventing
+
+Laravel 12 package providing the EventBusInterface, event registrar, synchronous bus, and optional transactional outbox.
+Install the exported Composer package; Laravel auto-discovers the provider. Default driver is sync, with no package migrations or scheduled jobs. Publish config with `php artisan vendor:publish --tag=eventing-config`. For transactional storage set driver=outbox and run migrate. Run `php artisan outbox:publish` to drain pending rows, or explicitly enable schedule_enabled and run Laravel Scheduler. dispatch_immediately enables inline/after-commit publishing. Register event types via EventRegistrarInterface. A published envelope is not a guarantee of successful listener effects; synchronous listener exceptions are logged and do not currently trigger envelope retry. Own your idempotency and external side-effect policy. Do not edit Composer's generated vendor copy.

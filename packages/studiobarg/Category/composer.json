@@ -1,0 +1,35 @@
+{
+    "name": "studiobarg/category",
+    "description": "Standalone DDD + Hexagonal multi-context hierarchical category package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "studiobarg/slug": "Enables automatic localized slug generation and 301 redirect history for categories.",
+        "studiobarg/seo": "Enables automatic SEO metadata and sitemap integration for categories.",
+        "studiobarg/media": "Enables media attachments and cleanup for categories.",
+        "studiobarg/eventing": "Optional StudioBarg integration event bus."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Category\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Category\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Category\\Providers\\CategoryServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

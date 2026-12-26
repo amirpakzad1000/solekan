@@ -1,0 +1,38 @@
+{
+    "name": "studiobarg/tag",
+    "description": "Standalone DDD + Hexagonal bilingual tagging package for Laravel 12 with OCP taggable resolution and optional Slug integration.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "studiobarg/slug": "Enables automatic localized slug generation and 301 redirect history for tags.",
+        "studiobarg/eventing": "Optional integration event publisher.",
+        "studiobarg/article": "Optional legacy article listing adapter.",
+        "studiobarg/seo": "Optional SEO event listeners when Eventing is installed.",
+        "studiobarg/seo-monitor": "Optional audit source registration.",
+        "studiobarg/common": "Optional sidebar integration.",
+        "studiobarg/role-permission": "Optional permission registration."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Tag\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Tag\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Tag\\Providers\\TagServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

@@ -1,0 +1,30 @@
+{
+    "name": "studiobarg/role-permission",
+    "description": "Standalone DDD + Hexagonal RBAC (Roles & Permissions) package for Laravel 12 with OCP PermissionRegistry.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-permission": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\RolePermission\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\RolePermission\\Tests\\": "src/Tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\RolePermission\\Providers\\RolePermissionServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

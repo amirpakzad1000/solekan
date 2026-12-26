@@ -1,0 +1,39 @@
+{
+    "name": "studiobarg/media",
+    "description": "Standalone DDD + Hexagonal Media Library, chunked upload, validation, and WebP/AVIF conversion package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-fileinfo": "*",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.17"
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Media\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Media\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Media\\Infrastructure\\Providers\\MediaServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "suggest": {
+        "league/flysystem-aws-s3-v3": "For S3 permanent media storage.",
+        "ext-gd": "Raster image processing and WebP support.",
+        "ext-imagick": "Alternative image driver."
+    }
+}

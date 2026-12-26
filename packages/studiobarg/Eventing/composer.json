@@ -1,0 +1,34 @@
+{
+    "name": "studiobarg/eventing",
+    "description": "Standalone DDD & EDA Eventing package with SyncEventBus, Transactional Outbox, Idempotency, and Dead-Letter Queue for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "illuminate/bus": "^12.0",
+        "illuminate/console": "^12.0",
+        "illuminate/contracts": "^12.0",
+        "illuminate/database": "^12.0",
+        "illuminate/queue": "^12.0",
+        "illuminate/support": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Eventing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Eventing\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Eventing\\EventingServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

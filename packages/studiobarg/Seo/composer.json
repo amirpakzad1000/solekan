@@ -1,0 +1,36 @@
+{
+    "name": "studiobarg/seo",
+    "description": "Standalone DDD + Hexagonal SEO management, metadata rendering, JSON-LD, redirect history, and sitemap package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "studiobarg/slug": "Enables localized transliterated slug generation and canonical slug lookups.",
+        "studiobarg/media": "Enables rich OpenGraph and Twitter Card image resolution via media library.",
+        "studiobarg/common": "Enables admin sidebar menu and shared kernel integrations.",
+        "studiobarg/seo-monitor": "Optional SEO audits, Search Console, and technical monitoring.",
+        "studiobarg/eventing": "Enables publishing domain events via SyncEventBus/Outbox."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Seo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Seo\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Seo\\Providers\\SeoServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

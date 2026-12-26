@@ -1,0 +1,44 @@
+{
+    "name": "studiobarg/article",
+    "description": "Reusable bilingual article, editorial workflow and SEO integration package for Laravel 12.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "ext-dom": "*",
+        "laravel/framework": "^12.0",
+        "morilog/jalali": "^3.4",
+        "spatie/laravel-medialibrary": "^11.17",
+        "studiobarg/category": "*",
+        "studiobarg/common": "*",
+        "studiobarg/eventing": "*",
+        "studiobarg/media": "*",
+        "studiobarg/seo": "*",
+        "studiobarg/slug": "*",
+        "studiobarg/tag": "*",
+        "studiobarg/user": "*"
+    },
+    "suggest": {
+        "studiobarg/role-permission": "UUID RBAC and article policy permission management in consumer apps.",
+        "studiobarg/seo-monitor": "Optional SEO audits and Search Console reporting."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Article\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Article\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Article\\Infrastructure\\Providers\\ArticleServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

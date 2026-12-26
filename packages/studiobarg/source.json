@@ -1,0 +1,16 @@
+{
+    "commit": "fd92a219d1c54c8b46ff96d4b5a8b16ca80543ba",
+    "profile": "blog",
+    "modules": [
+        "Article",
+        "Category",
+        "Common",
+        "Eventing",
+        "Media",
+        "Seo",
+        "Slug",
+        "Tag",
+        "User",
+        "RolePermission"
+    ]
+}
