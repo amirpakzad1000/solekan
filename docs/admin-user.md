@@ -9,7 +9,7 @@ The supplied Mazer ZIP contains **source** templates, SCSS and ES modules. A pat
 Extract the user's Mazer source ZIP into a separate directory (for example `C:\laragon\www\mazer-main`, not inside Laravel). From that source directory run PowerShell:
  
 ```powershell
-npm install
+npx yarn@1.22.22 install --frozen-lockfile
 npm run build
 npx rtlcss dist/assets/compiled/css/app.css dist/assets/compiled/css/app.rtl.css
 npx rtlcss dist/assets/compiled/css/app-dark.css dist/assets/compiled/css/app-dark.rtl.css

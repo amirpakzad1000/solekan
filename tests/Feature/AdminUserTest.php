@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Studiobarg\RolePermission\Infrastructure\Persistence\Models\RoleModel;
@@ -44,10 +46,10 @@ class AdminUserTest extends TestCase
         $this->post(route('admin.users.store'), [])->assertForbidden();
 
         $manager = $this->account('manager@example.test', 'admin');
-        $this->actingAs($manager)->get(route('admin.dashboard'))->assertOk()->assertDontSee(route('admin.users.index'), false);
+        $this->actingAs($manager)->get(route('admin.dashboard'))->assertOk()->assertDontSee('href="'.route('admin.users.index').'"', false);
         $this->get(route('admin.users.index'))->assertForbidden();
         $owner = $this->account('owner@example.test', 'super admin');
-        $this->actingAs($owner)->get(route('admin.dashboard'))->assertOk()->assertSee(route('admin.users.index'), false);
+        $this->actingAs($owner)->get(route('admin.dashboard'))->assertOk()->assertSee('href="'.route('admin.users.index').'"', false);
         $this->get(route('admin.users.index'))->assertOk()->assertSee('regular@example.test');
         $this->get(route('admin.users.create'))->assertOk()->assertSee('افزودن کاربر');
         $this->get(route('admin.users.edit', $owner->id))->assertForbidden();
@@ -98,6 +100,16 @@ class AdminUserTest extends TestCase
             'password' => 'weakpass', 'password_confirmation' => 'weakpass',
         ])->assertSessionHasErrors(['roles.0', 'password'])->assertSessionMissing('_old_input.password');
         $this->assertDatabaseMissing('users', ['email' => 'invalid@example.test']);
+    }
+
+    public function test_profile_photo_uses_existing_media_collection(): void
+    {
+        Storage::fake('public');
+        $owner = $this->account('owner@example.test', 'super admin');
+        $this->actingAs($owner)->from(route('admin.users.profile'))->patch(route('admin.users.photo'), [
+            'avatar' => UploadedFile::fake()->image('fixture.png', 100, 100),
+        ])->assertRedirect(route('admin.users.profile'))->assertSessionHas('success');
+        $this->assertTrue($owner->fresh()->hasMedia('avatar'));
     }
 
     public function test_profile_settings_ignore_privileged_fields_and_password_requires_current_password(): void
