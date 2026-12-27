@@ -1,0 +1,48 @@
+{
+    "name": "studiobarg/service",
+    "description": "Reusable bilingual Service package for Laravel 12.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.17",
+        "studiobarg/common": "*",
+        "studiobarg/eventing": "*",
+        "studiobarg/category": "*",
+        "studiobarg/tag": "*",
+        "studiobarg/media": "*",
+        "studiobarg/seo": "*",
+        "studiobarg/slug": "*"
+    },
+    "suggest": {
+        "studiobarg/user": "Optional service author selection.",
+        "studiobarg/form": "Optional plan inquiry submissions.",
+        "studiobarg/portfolio": "Optional related portfolio cards.",
+        "studiobarg/role-permission": "Optional permission registry.",
+        "studiobarg/seo-monitor": "Optional SEO audits.",
+        "studiobarg/settings": "Optional options registry."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Service\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "/src/tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Service\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Service\\Providers\\ServiceServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

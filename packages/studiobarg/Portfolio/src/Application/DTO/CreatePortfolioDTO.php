@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Studiobarg\Portfolio\Application\DTO;
+
+final class CreatePortfolioDTO
+{
+    public function __construct(
+        public readonly string $title,
+        public readonly string $slug,
+        public readonly ?string $description,
+        public readonly ?string $clientName,
+        public readonly ?string $projectUrl,
+        public readonly ?string $startDate,
+        public readonly ?string $endDate,
+        public readonly string $status,
+        public readonly array $serviceIds,
+        public readonly ?object $featuredImageLarge,
+        public readonly ?object $featuredImageSmall,
+        public readonly array $gallery,
+        public readonly array $documents,
+    ) {}
+}
