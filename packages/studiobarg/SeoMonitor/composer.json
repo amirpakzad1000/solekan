@@ -1,0 +1,41 @@
+{
+    "name": "studiobarg/seo-monitor",
+    "description": "Standalone DDD + Hexagonal SEO health monitoring, drift/integrity auditing, and alerting package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "guzzlehttp/psr7": "^2.7"
+    },
+    "suggest": {
+        "studiobarg/seo": "Enables auditing SeoMeta records via SeoRepositoryInterface and SeoReadModelBuilder.",
+        "studiobarg/common": "Enables admin sidebar menu integration via SidebarMenuRegistryInterface.",
+        "studiobarg/role-permission": "Enables PermissionRegistryInterface integration for admin RBAC.",
+        "studiobarg/dashboard": "Enables Dashboard layout and DashboardMetricRegistryInterface integration.",
+        "studiobarg/eventing": "Enables publishing integration events via EventBusInterface.",
+        "studiobarg/article": "Enables the optional editorial and contextual-link source adapters.",
+        "google/auth": "Required only to enable real Google Search Console authentication.",
+        "ext-dom": "Needed for the optional technical HTML crawler.",
+        "ext-curl": "Needed for the optional pinned HTTP crawler transport."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\SeoMonitor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\SeoMonitor\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\SeoMonitor\\Providers\\SeoMonitorServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

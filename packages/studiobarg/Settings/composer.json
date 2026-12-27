@@ -1,0 +1,39 @@
+{
+    "name": "studiobarg/settings",
+    "description": "Standalone DDD + Hexagonal system settings, caching, and admin configuration management package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-dom": "*",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "studiobarg/media": "Enables Media module resolution and cleanup for uploaded setting assets.",
+        "studiobarg/role-permission": "Enables PermissionRegistryInterface integration for admin RBAC.",
+        "studiobarg/eventing": "Enables outbox/integration event publishing via EventBusInterface.",
+        "studiobarg/common": "Optional admin sidebar integration."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Settings\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Settings\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Settings\\Infrastructure\\Providers\\SettingsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

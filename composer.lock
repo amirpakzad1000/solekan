@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9eb08a6b04d4b80f4a638b1c6dd7a333",
+    "content-hash": "5e086f4affc686e74dbb7ecb21697425",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -4153,7 +4153,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Article",
-                "reference": "b2177d13998618862fe9f7221c26f29f845b970b"
+                "reference": "fe74110d84ab4e17316fd268144aeda164802bd3"
             },
             "require": {
                 "ext-dom": "*",
@@ -4207,7 +4207,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Category",
-                "reference": "d158f4d2d7c333c56ffe2395adcee5fbc56849d1"
+                "reference": "65c31921b60f5fb42b019e540929b1dc5da0522c"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -4252,7 +4252,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Common",
-                "reference": "fd16862fe7e5514aef7eac5df3eab4e05cf6a058"
+                "reference": "3deb8969dadf7f882379fcd805d02c2738c16840"
             },
             "require": {
                 "illuminate/auth": "^11.0 || ^12.0",
@@ -4305,7 +4305,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Eventing",
-                "reference": "541a8941f367ed81b44d848e94de398d105cd118"
+                "reference": "ed43cf0a7b7c7429b33d720c4425cc904cf92108"
             },
             "require": {
                 "illuminate/bus": "^12.0",
@@ -4344,12 +4344,58 @@
             }
         },
         {
+            "name": "studiobarg/form",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/Form",
+                "reference": "6bf49fac9e848098a031bf9d2ec839754e8f79e4"
+            },
+            "require": {
+                "laravel/framework": "^12.0",
+                "php": "^8.2"
+            },
+            "suggest": {
+                "studiobarg/common": "Optional admin sidebar integration.",
+                "studiobarg/dashboard": "Optional dashboard metrics.",
+                "studiobarg/eventing": "Enables outbox/integration event publishing via EventBusInterface.",
+                "studiobarg/notification": "Enables queued multi-channel admin notifications for form submissions.",
+                "studiobarg/role-permission": "Optional role-based permissions."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Form\\Providers\\FormServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Form\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Form\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Standalone DDD + Hexagonal dynamic form builder, validation, anti-spam, and submission management package for Laravel 12.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "studiobarg/media",
             "version": "dev-fd92a219d1c5",
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Media",
-                "reference": "725556a939bcd3e4cbe92b6167337960ac01d313"
+                "reference": "657d2d79f17555ff782a3221abea5bb6bee26152"
             },
             "require": {
                 "ext-fileinfo": "*",
@@ -4393,12 +4439,178 @@
             }
         },
         {
+            "name": "studiobarg/navigation",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:amirpakzad1000/Navigation.git",
+                "reference": "a7443170e63f1a905d9cafe61a579b568bed7265"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/amirpakzad1000/Navigation/zipball/a7443170e63f1a905d9cafe61a579b568bed7265",
+                "reference": "a7443170e63f1a905d9cafe61a579b568bed7265",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/database": "^12.0",
+                "illuminate/http": "^12.0",
+                "illuminate/routing": "^12.0",
+                "illuminate/support": "^12.0",
+                "illuminate/view": "^12.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^10.0",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^11.5"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Navigation\\Infrastructure\\Providers\\NavigationServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Navigation\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Navigation\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "analyse": [
+                    "phpstan analyse --no-progress"
+                ],
+                "format": [
+                    "pint"
+                ],
+                "format:check": [
+                    "pint --test"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Portable navigation and mega-menu core for Laravel.",
+            "support": {
+                "source": "https://github.com/amirpakzad1000/Navigation/tree/main",
+                "issues": "https://github.com/amirpakzad1000/Navigation/issues"
+            },
+            "time": "2026-12-21T17:32:35+00:00"
+        },
+        {
+            "name": "studiobarg/notification",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/Notification",
+                "reference": "e79cc842671f6fa44db45f107b44895893177f05"
+            },
+            "require": {
+                "laravel/framework": "^12.0",
+                "php": "^8.2"
+            },
+            "suggest": {
+                "studiobarg/eventing": "Optional outbox integration; native Laravel events work without it."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Notification\\Providers\\NotificationServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Notification\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Notification\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Studiobarg Team"
+                }
+            ],
+            "description": "Standalone DDD & Hexagonal Notification Module for Laravel 12",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "studiobarg/page",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/Page",
+                "reference": "8c4a1e8249bc46e30443591ff778fda83bfd8832"
+            },
+            "require": {
+                "laravel/framework": "^12.0",
+                "php": "^8.3",
+                "spatie/laravel-medialibrary": "^11.17",
+                "studiobarg/eventing": "*",
+                "studiobarg/media": "*",
+                "studiobarg/seo": "*",
+                "studiobarg/slug": "*"
+            },
+            "suggest": {
+                "studiobarg/common": "Optional host sidebar integration.",
+                "studiobarg/form": "Optional contact form rendering in a consumer-owned site."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Page\\Infrastructure\\Providers\\PageServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Page\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Page\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Reusable bilingual pages, content, FAQ and SEO core for Laravel 12.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "studiobarg/role-permission",
             "version": "dev-fd92a219d1c5",
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/RolePermission",
-                "reference": "d5017829cf6172c8e0885de6f9fd8ef34adf251d"
+                "reference": "6d6b336d7e1303976fa4a049714c660525f88502"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -4438,7 +4650,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Seo",
-                "reference": "18d372537e1b438b3bf0781bb8499f4c7cde67f5"
+                "reference": "8a4b990575a7bb5056081623abc26d7d34dcc314"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -4479,12 +4691,112 @@
             }
         },
         {
+            "name": "studiobarg/seo-monitor",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/SeoMonitor",
+                "reference": "08c187aebcaa9977a9c6f7cbab909effbe2c7b5a"
+            },
+            "require": {
+                "guzzlehttp/psr7": "^2.7",
+                "laravel/framework": "^12.0",
+                "php": "^8.2"
+            },
+            "suggest": {
+                "ext-curl": "Needed for the optional pinned HTTP crawler transport.",
+                "ext-dom": "Needed for the optional technical HTML crawler.",
+                "google/auth": "Required only to enable real Google Search Console authentication.",
+                "studiobarg/article": "Enables the optional editorial and contextual-link source adapters.",
+                "studiobarg/common": "Enables admin sidebar menu integration via SidebarMenuRegistryInterface.",
+                "studiobarg/dashboard": "Enables Dashboard layout and DashboardMetricRegistryInterface integration.",
+                "studiobarg/eventing": "Enables publishing integration events via EventBusInterface.",
+                "studiobarg/role-permission": "Enables PermissionRegistryInterface integration for admin RBAC.",
+                "studiobarg/seo": "Enables auditing SeoMeta records via SeoRepositoryInterface and SeoReadModelBuilder."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\SeoMonitor\\Providers\\SeoMonitorServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\SeoMonitor\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\SeoMonitor\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Standalone DDD + Hexagonal SEO health monitoring, drift/integrity auditing, and alerting package for Laravel 12.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "studiobarg/settings",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/Settings",
+                "reference": "61b7d810f51b9484bdc8ced7b8a7aa53281736e6"
+            },
+            "require": {
+                "ext-dom": "*",
+                "laravel/framework": "^12.0",
+                "php": "^8.2"
+            },
+            "suggest": {
+                "studiobarg/common": "Optional admin sidebar integration.",
+                "studiobarg/eventing": "Enables outbox/integration event publishing via EventBusInterface.",
+                "studiobarg/media": "Enables Media module resolution and cleanup for uploaded setting assets.",
+                "studiobarg/role-permission": "Enables PermissionRegistryInterface integration for admin RBAC."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Settings\\Infrastructure\\Providers\\SettingsServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Settings\\": "src/"
+                },
+                "files": [
+                    "src/helpers.php"
+                ]
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Settings\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Standalone DDD + Hexagonal system settings, caching, and admin configuration management package for Laravel 12.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "studiobarg/slug",
             "version": "dev-fd92a219d1c5",
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Slug",
-                "reference": "6624be4b45d9fce53894e2e3c671aef23f874bed"
+                "reference": "8280122d58848560e3dd02053335b18f69f4a813"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -4523,7 +4835,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/Tag",
-                "reference": "1b9e4002ae01313a2fa1892c3781b3f6847554ef"
+                "reference": "57079dbf5e5cb12ba33b2ca13bf1716d9131e55a"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -4566,12 +4878,61 @@
             }
         },
         {
+            "name": "studiobarg/team",
+            "version": "dev-fd92a219d1c5",
+            "dist": {
+                "type": "path",
+                "url": "packages/studiobarg/Team",
+                "reference": "47dbcdc4650fcc1f71146709a5c89cb2170892c3"
+            },
+            "require": {
+                "laravel/framework": "^12.0",
+                "php": "^8.2",
+                "spatie/laravel-medialibrary": "^11.17"
+            },
+            "suggest": {
+                "morilog/jalali": "Enables Jalali formatted dates for authored articles.",
+                "studiobarg/article": "Enables showing recent blog articles authored by linked team members.",
+                "studiobarg/eventing": "Enables the StudioBarg integration event bus.",
+                "studiobarg/form": "Enables routing team member contact inquiries through the Form module.",
+                "studiobarg/media": "Enables WebP portrait and card media conversions.",
+                "studiobarg/seo": "Enables SEO metadata, Person JSON-LD schema, and sitemap integration.",
+                "studiobarg/slug": "Enables localized slug generation and redirect history for team members."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Team\\Providers\\TeamServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Team\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Team\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Standalone bilingual (fa/en) DDD + Hexagonal Team management package for Laravel 12.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "studiobarg/user",
             "version": "dev-fd92a219d1c5",
             "dist": {
                 "type": "path",
                 "url": "packages/studiobarg/User",
-                "reference": "9e75dbf8b1c6d8dd3cb6b906abdff69569184d0c"
+                "reference": "e6775d0ef93f44108c9484815cb438c00a63aa77"
             },
             "require": {
                 "laravel/framework": "^12.0",
@@ -9854,17 +10215,24 @@
         "studiobarg/category": 20,
         "studiobarg/common": 20,
         "studiobarg/eventing": 20,
+        "studiobarg/form": 20,
         "studiobarg/media": 20,
+        "studiobarg/navigation": 20,
+        "studiobarg/notification": 20,
+        "studiobarg/page": 20,
         "studiobarg/role-permission": 20,
         "studiobarg/seo": 20,
+        "studiobarg/seo-monitor": 20,
+        "studiobarg/settings": 20,
         "studiobarg/slug": 20,
         "studiobarg/tag": 20,
+        "studiobarg/team": 20,
         "studiobarg/user": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.2"
+        "php": "^8.4.1"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
