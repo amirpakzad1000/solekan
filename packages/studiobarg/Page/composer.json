@@ -1,0 +1,38 @@
+{
+    "name": "studiobarg/page",
+    "description": "Reusable bilingual pages, content, FAQ and SEO core for Laravel 12.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.17",
+        "studiobarg/eventing": "*",
+        "studiobarg/media": "*",
+        "studiobarg/seo": "*",
+        "studiobarg/slug": "*"
+    },
+    "suggest": {
+        "studiobarg/form": "Optional contact form rendering in a consumer-owned site.",
+        "studiobarg/common": "Optional host sidebar integration."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Page\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Page\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Page\\Infrastructure\\Providers\\PageServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

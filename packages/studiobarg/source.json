@@ -1,6 +1,6 @@
 {
     "commit": "fd92a219d1c54c8b46ff96d4b5a8b16ca80543ba",
-    "profile": "blog",
+    "profile": "solekan-general",
     "modules": [
         "Article",
         "Category",
@@ -11,6 +11,15 @@
         "Slug",
         "Tag",
         "User",
-        "RolePermission"
+        "RolePermission",
+        "Settings",
+        "Page",
+        "Team",
+        "Form",
+        "Notification",
+        "SeoMonitor"
+    ],
+    "consumer_overrides": [
+        "Omitted previous-project Team and Page demo seeders and Team test fixtures from public export; source tests remain in the originating repository. Neutral Team watermark; host foundation tests are provided."
     ]
 }

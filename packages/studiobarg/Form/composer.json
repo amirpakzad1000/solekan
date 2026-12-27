@@ -1,0 +1,36 @@
+{
+    "name": "studiobarg/form",
+    "description": "Standalone DDD + Hexagonal dynamic form builder, validation, anti-spam, and submission management package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "studiobarg/notification": "Enables queued multi-channel admin notifications for form submissions.",
+        "studiobarg/eventing": "Enables outbox/integration event publishing via EventBusInterface.",
+        "studiobarg/common": "Optional admin sidebar integration.",
+        "studiobarg/role-permission": "Optional role-based permissions.",
+        "studiobarg/dashboard": "Optional dashboard metrics."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Form\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Form\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Form\\Providers\\FormServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

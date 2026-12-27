@@ -1,0 +1,39 @@
+{
+    "name": "studiobarg/team",
+    "description": "Standalone bilingual (fa/en) DDD + Hexagonal Team management package for Laravel 12.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.17"
+    },
+    "suggest": {
+        "studiobarg/slug": "Enables localized slug generation and redirect history for team members.",
+        "studiobarg/seo": "Enables SEO metadata, Person JSON-LD schema, and sitemap integration.",
+        "studiobarg/media": "Enables WebP portrait and card media conversions.",
+        "studiobarg/form": "Enables routing team member contact inquiries through the Form module.",
+        "studiobarg/article": "Enables showing recent blog articles authored by linked team members.",
+        "studiobarg/eventing": "Enables the StudioBarg integration event bus.",
+        "morilog/jalali": "Enables Jalali formatted dates for authored articles."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Team\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Team\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Team\\Providers\\TeamServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

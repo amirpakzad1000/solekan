@@ -1,0 +1,39 @@
+name: Solekan foundation
+on:
+  push:
+    branches: ['feature/solekan-general-foundation-v1']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, pdo_sqlite, pdo_mysql, gd, exif, intl, bcmath, zip
+          tools: composer:v2
+          coverage: none
+      - name: Resolve pinned packages and generate lock
+        run: |
+          composer update 'studiobarg/*' --with-dependencies --no-interaction --no-progress
+          sha256sum composer.lock
+          echo LOCKFILE_BEGIN
+          gzip -c composer.lock | base64 -w 76
+          echo LOCKFILE_END
+      - name: Smoke checks
+        run: |
+          composer check-platform-reqs
+          cp .env.example .env
+          touch database/database.sqlite
+          php artisan key:generate
+          php artisan solekan:check
+          php artisan migrate --force
+          php artisan test
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache

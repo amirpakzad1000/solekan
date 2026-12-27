@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Studiobarg\Form\Infrastructure\Mail;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+use Studiobarg\Form\Infrastructure\Persistence\Eloquent\Models\EloquentFormSubmission;
+
+class StandaloneFormAutoReplyMail extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(
+        public readonly EloquentFormSubmission $submission,
+    ) {
+        $this->locale((string) ($submission->locale ?? config('app.fallback_locale', 'en')));
+    }
+
+    public function envelope(): Envelope
+    {
+        $formName = (string) ($this->submission->form?->getNameForLocale((string) ($this->submission->locale ?? 'fa')) ?? '');
+
+        return new Envelope(
+            subject: __('form::form.auto_reply_subject', ['form' => $formName]),
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'form::mail.auto-reply',
+            with: [
+                'submission' => $this->submission,
+                'form' => $this->submission->form,
+            ],
+        );
+    }
+}

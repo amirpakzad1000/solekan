@@ -1,0 +1,37 @@
+{
+    "name": "studiobarg/notification",
+    "description": "Standalone DDD & Hexagonal Notification Module for Laravel 12",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Studiobarg Team"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Notification\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Notification\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Notification\\Providers\\NotificationServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "suggest": {
+        "studiobarg/eventing": "Optional outbox integration; native Laravel events work without it."
+    }
+}
