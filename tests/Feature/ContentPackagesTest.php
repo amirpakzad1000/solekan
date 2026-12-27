@@ -35,6 +35,10 @@ final class ContentPackagesTest extends TestCase
             $model = \Studiobarg\Service\Infrastructure\Models\ServiceModel::with(['translations', 'tags', 'plans', 'sections'])->findOrFail($id);
             $this->assertSame('Fixture Service', $model->getTranslation('fa')->title);
             $this->assertCount(0, $model->tags);
+            $tagId = (string) Str::uuid();
+            DB::table('tags')->insert(['id' => $tagId]);
+            $model->tags()->attach($tagId);
+            $this->assertSame($tagId, (string) $model->load('tags')->tags->firstOrFail()->id);
             $this->assertTrue(Schema::hasTable('service_tag'));
             $this->assertSame((bool) config('service.admin_routes_enabled'), Route::has('admin.services.index'));
             $this->assertSame((bool) config('service.front_routes_enabled'), Route::has('services.index'));

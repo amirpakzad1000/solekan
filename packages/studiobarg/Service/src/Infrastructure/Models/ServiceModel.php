@@ -43,7 +43,6 @@ class ServiceModel extends Model implements HasMedia
         'status' => ServiceStatus::class, // Enum Cast
         'is_featured' => 'boolean',
         'published_at' => 'datetime',
-        'tags' => 'array',
     ];
 
     // === روابط (Relationships) ===
