@@ -3,11 +3,14 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Studiobarg\RolePermission\Infrastructure\Persistence\Models\RoleModel;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // No automatic accounts, permissions resets or previous-project content.
+        // Required fallback role for the reusable CreateUserHandler.
+        // Never create accounts or reset existing permissions/roles.
+        RoleModel::findOrCreate('user', 'web');
     }
 }

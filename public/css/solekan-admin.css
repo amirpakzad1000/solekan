@@ -1,0 +1,11 @@
+/* Host-only RTL typography and small accessibility adjustments; Mazer assets stay unchanged. */
+html[lang="fa"] body {font-family: Tahoma, Arial, sans-serif;}
+.solekan-brand {font-size: 1.4rem; font-weight: 700; text-decoration: none; letter-spacing: -.025em;}
+.solekan-user-initial {width: 2.5rem;height: 2.5rem;display: inline-grid;place-items: center;border-radius: 50%;background: #e7e9ff;color: #435ebe;font-weight: 700;flex:0 0 auto;}
+.solekan-avatar {width: 96px;height: 96px;object-fit: cover;border-radius: 50%;}
+.solekan-user-initial-lg {width:96px;height:96px;font-size:2rem;}
+.solekan-table-actions {display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;}
+.solekan-table-actions form {margin:0;}
+#auth .auth-title {font-size:clamp(2rem,4vw,3rem);}
+#auth .auth-logo {margin-bottom:3rem;}
+#auth .auth-subtitle {font-size:1.05rem;line-height:1.8;}
