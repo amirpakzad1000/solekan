@@ -33,7 +33,7 @@ final class CreateAdmin extends Command
             'password' => ['required', 'string', 'min:12', 'max:72'],
         ]);
 
-        if ($validator->fails() || ! hash_equals($password, $confirmation)) {
+        if ($validator->fails() || strlen($password) > 72 || ! hash_equals($password, $confirmation)) {
             $this->error('Invalid name, email or password, or passwords do not match.');
 
             return self::FAILURE;

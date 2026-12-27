@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Support\IdentitySchema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Studiobarg\User\Infrastructure\Persistence\Models\UserModel;
@@ -25,7 +25,34 @@ class FoundationTest extends TestCase
         $this->get('/')->assertOk();
         $this->get('/login')->assertOk();
         $this->get('/register')->assertNotFound();
-        $this->post('/register', [])->assertForbidden();
+        $this->post('/register', [
+            'name' => 'Fixture Guest',
+            'email' => 'guest@example.test',
+            'password' => 'Fixture-only-passphrase-2026',
+            'password_confirmation' => 'Fixture-only-passphrase-2026',
+        ])->assertForbidden();
+        $this->assertDatabaseMissing('users', ['email' => 'guest@example.test']);
+    }
+
+    public function test_preflight_rejects_legacy_integer_identity_without_changing_it(): void
+    {
+        $original = DB::getDefaultConnection();
+        config(['database.connections.legacy_identity_test' => [
+            'driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '',
+        ]]);
+        DB::setDefaultConnection('legacy_identity_test');
+        try {
+            Schema::create('users', function (Blueprint $table): void {
+                $table->id();
+                $table->string('name');
+            });
+            DB::table('users')->insert(['name' => 'Legacy fixture']);
+            $this->artisan('solekan:check')->assertFailed();
+            $this->assertSame(1, DB::table('users')->count());
+        } finally {
+            DB::setDefaultConnection($original);
+            DB::purge('legacy_identity_test');
+        }
     }
 
     public function test_admin_is_created_with_uuid_and_hashed_password(): void
