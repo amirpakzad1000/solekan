@@ -1,0 +1,46 @@
+{
+    "name": "studiobarg/portfolio",
+    "description": "Reusable bilingual Portfolio package for Laravel 12.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0",
+        "spatie/laravel-medialibrary": "^11.17",
+        "studiobarg/common": "*",
+        "studiobarg/eventing": "*",
+        "studiobarg/category": "*",
+        "studiobarg/media": "*",
+        "studiobarg/seo": "*",
+        "studiobarg/slug": "*",
+        "morilog/jalali": "^3.4"
+    },
+    "suggest": {
+        "studiobarg/service": "Opt-in service relationship via portfolio.service_links.",
+        "studiobarg/article": "Optional related content.",
+        "studiobarg/role-permission": "Optional permissions.",
+        "studiobarg/seo-monitor": "Optional SEO audits."
+    },
+    "autoload": {
+        "psr-4": {
+            "Studiobarg\\Portfolio\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "/src/tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Studiobarg\\Portfolio\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Studiobarg\\Portfolio\\Infrastructure\\Providers\\PortfolioServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

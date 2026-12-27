@@ -1,0 +1,96 @@
+name: Content package portability
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/studiobarg/Service/**'
+      - 'packages/studiobarg/Portfolio/**'
+      - 'config/service.php'
+      - 'config/portfolio.php'
+      - 'tests/Feature/ContentPackagesTest.php'
+      - '.github/workflows/content-packages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: service
+            database: sqlite
+          - profile: portfolio
+            database: sqlite
+          - profile: linked
+            database: sqlite
+          - profile: linked
+            database: mysql
+    services:
+      mysql:
+        image: ${{ matrix.database == 'mysql' && 'mysql:8.4' || '' }}
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+          MYSQL_DATABASE: solekan_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only-password"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      DB_CONNECTION: ${{ matrix.database }}
+      DB_DATABASE: ${{ matrix.database == 'mysql' && 'solekan_test' || 'database/database.sqlite' }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ci-only-password
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      SOLEKAN_SERVICE_ADMIN_ROUTES: "true"
+      SOLEKAN_SERVICE_FRONT_ROUTES: "true"
+      SOLEKAN_PORTFOLIO_ADMIN_ROUTES: "true"
+      SOLEKAN_PORTFOLIO_FRONT_ROUTES: "true"
+      SOLEKAN_PORTFOLIO_SERVICE_LINKS: ${{ matrix.profile == 'linked' && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, pdo_sqlite, pdo_mysql, gd, exif, intl, bcmath, zip
+          tools: composer:v2
+          coverage: none
+      - name: Install selected packages in ephemeral consumer
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          php -r '$f="composer.json"; $m=json_decode(file_get_contents($f),true,512,JSON_THROW_ON_ERROR); $m["repositories"]=array_values(array_filter($m["repositories"],fn($r)=>($r["name"]??null)!=="navigation")); file_put_contents($f,json_encode($m,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");'
+          composer remove studiobarg/navigation --no-install --no-scripts --no-interaction
+          composer validate --no-check-publish packages/studiobarg/Service/composer.json
+          composer validate --no-check-publish packages/studiobarg/Portfolio/composer.json
+          composer config repositories.service path packages/studiobarg/Service
+          composer config repositories.portfolio path packages/studiobarg/Portfolio
+          case "$PROFILE" in
+            service) composer require 'studiobarg/service:@dev' --no-interaction --no-progress ;;
+            portfolio) composer require 'studiobarg/portfolio:@dev' --no-interaction --no-progress ;;
+            linked) composer require 'studiobarg/service:@dev' 'studiobarg/portfolio:@dev' --no-interaction --no-progress ;;
+          esac
+          composer check-platform-reqs
+      - name: Smoke tests
+        run: |
+          cp .env.example .env
+          touch database/database.sqlite
+          php artisan key:generate
+          php artisan solekan:check
+          php artisan migrate --force
+          php artisan test --filter ContentPackagesTest
+          php artisan route:cache
+          php artisan config:cache
+          php artisan view:cache
+      - name: Verify the optional Article relationship migration
+        if: matrix.profile == 'linked'
+        run: |
+          php artisan config:clear
+          php artisan migrate --path=vendor/studiobarg/article/src/Infrastructure/Database/HostMigrations --force
+          php artisan migrate:status
