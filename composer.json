@@ -9,15 +9,16 @@
     ],
     "license": "MIT",
     "require": {
+        "php": "^8.4.1",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "php": "^8.4.1",
         "studiobarg/article": "dev-fd92a219d1c5",
         "studiobarg/category": "dev-fd92a219d1c5",
         "studiobarg/common": "dev-fd92a219d1c5",
         "studiobarg/eventing": "dev-fd92a219d1c5",
         "studiobarg/form": "dev-fd92a219d1c5",
         "studiobarg/media": "dev-fd92a219d1c5",
+        "studiobarg/navigation": "dev-main",
         "studiobarg/notification": "dev-fd92a219d1c5",
         "studiobarg/page": "dev-fd92a219d1c5",
         "studiobarg/role-permission": "dev-fd92a219d1c5",
@@ -90,6 +91,11 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "repositories": [
+        {
+            "name": "navigation",
+            "type": "vcs",
+            "url": "https://github.com/amirpakzad1000/Navigation.git"
+        },
         {
             "type": "path",
             "url": "packages/studiobarg/Article",

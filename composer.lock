@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8d0547b23ebbf9117cf922199083d205",
+    "content-hash": "5e086f4affc686e74dbb7ecb21697425",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -4437,6 +4437,77 @@
                 "symlink": false,
                 "relative": true
             }
+        },
+        {
+            "name": "studiobarg/navigation",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:amirpakzad1000/Navigation.git",
+                "reference": "a7443170e63f1a905d9cafe61a579b568bed7265"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/amirpakzad1000/Navigation/zipball/a7443170e63f1a905d9cafe61a579b568bed7265",
+                "reference": "a7443170e63f1a905d9cafe61a579b568bed7265",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/database": "^12.0",
+                "illuminate/http": "^12.0",
+                "illuminate/routing": "^12.0",
+                "illuminate/support": "^12.0",
+                "illuminate/view": "^12.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^10.0",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^11.5"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Studiobarg\\Navigation\\Infrastructure\\Providers\\NavigationServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Studiobarg\\Navigation\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Studiobarg\\Navigation\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "analyse": [
+                    "phpstan analyse --no-progress"
+                ],
+                "format": [
+                    "pint"
+                ],
+                "format:check": [
+                    "pint --test"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Portable navigation and mega-menu core for Laravel.",
+            "support": {
+                "source": "https://github.com/amirpakzad1000/Navigation/tree/main",
+                "issues": "https://github.com/amirpakzad1000/Navigation/issues"
+            },
+            "time": "2026-12-21T17:32:35+00:00"
         },
         {
             "name": "studiobarg/notification",
@@ -10146,6 +10217,7 @@
         "studiobarg/eventing": 20,
         "studiobarg/form": 20,
         "studiobarg/media": 20,
+        "studiobarg/navigation": 20,
         "studiobarg/notification": 20,
         "studiobarg/page": 20,
         "studiobarg/role-permission": 20,
