@@ -3,6 +3,6 @@
 declare(strict_types=1);
 
 return [
-    // Mazer's built assets, not the uncompiled SCSS/ES module source.
-    'assets' => env('SOLEKAN_MAZER_ASSETS', 'backend/assets'),
+    // Local, licensed Metronic 8 Demo 9 bundles. Relative to public/.
+    'assets' => env('SOLEKAN_ADMIN_ASSETS', 'backend/assets'),
 ];

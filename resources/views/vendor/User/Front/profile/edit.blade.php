@@ -1,24 +1,24 @@
 @extends('admin.layouts.app')
 @section('title', 'حساب کاربری من')
 @section('content')
-<div class="page-heading">
-    <div class="page-title mb-3"><h3>حساب کاربری من</h3><nav aria-label="مسیر صفحه"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">پیشخوان</a></li><li class="breadcrumb-item active" aria-current="page">حساب کاربری</li></ol></nav></div>
+<div class="solekan-page">
+    <div class="mb-4"><nav aria-label="مسیر صفحه"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">پیشخوان</a></li><li class="breadcrumb-item active" aria-current="page">حساب کاربری</li></ol></nav></div>
     <section class="section"><div class="row g-3">
         <div class="col-lg-4">
-            <div class="card"><div class="card-body text-center">
-                @if($user->avatar_url)<img src="{{ $user->avatar_url }}" class="solekan-avatar" alt="تصویر پروفایل">@else<span class="solekan-user-initial solekan-user-initial-lg">{{ mb_substr($user->name, 0, 1) }}</span>@endif
+            <div class="card mb-5 mb-xl-8"><div class="card-body text-center">
+                @if($user->avatar_url)<img src="{{ $user->avatar_url }}" class="solekan-avatar" alt="تصویر پروفایل">@else<span class="symbol symbol-circle symbol-100px"><span class="symbol-label bg-light-primary text-primary fs-2x fw-bold">{{ mb_substr($user->name, 0, 1) }}</span></span>@endif
                 <h4 class="mt-3">{{ $user->name }}</h4>
-                <div class="d-flex justify-content-center gap-1 flex-wrap mb-3">@foreach($user->getRoleNames() as $role)<span class="badge bg-light-primary text-primary">{{ $role }}</span>@endforeach</div>
+                <div class="d-flex justify-content-center gap-1 flex-wrap mb-3">@foreach($user->getRoleNames() as $role)<span class="badge badge-light-primary">{{ $role }}</span>@endforeach</div>
                 <form action="{{ route('admin.users.photo') }}" method="POST" enctype="multipart/form-data" class="text-start">
                     @csrf @method('PATCH')
                     <x-admin.input name="avatar" type="file" label="تصویر پروفایل" required accept="image/jpeg,image/png,image/webp" hint="حداکثر ۲ مگابایت."/>
-                    <button class="btn btn-outline-primary w-100" type="submit">ذخیره تصویر</button>
+                    <button class="btn btn-light-primary w-100" type="submit">ذخیره تصویر</button>
                 </form>
             </div></div>
         </div>
         <div class="col-lg-8">
-            <div class="card">
-                <div class="card-header"><h4 class="card-title mb-0">اطلاعات شخصی</h4></div>
+            <div class="card mb-5 mb-xl-8">
+                <div class="card-header"><h4 class="card-title fw-bolder">اطلاعات شخصی</h4></div>
                 <div class="card-body">
                     <form method="POST" action="{{ route('admin.users.profile.update') }}">
                         @csrf
@@ -35,8 +35,8 @@
                     </form>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-header"><h4 class="card-title mb-0">تغییر رمز عبور</h4></div>
+            <div class="card mb-5 mb-xl-8">
+                <div class="card-header"><h4 class="card-title fw-bolder">تغییر رمز عبور</h4></div>
                 <div class="card-body">
                     @if($errors->updatePassword->any())<div class="alert alert-danger" role="alert"><ul class="mb-0">@foreach($errors->updatePassword->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
                     <form method="POST" action="{{ route('admin.users.profile.password') }}">

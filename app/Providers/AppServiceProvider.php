@@ -42,11 +42,21 @@ class AppServiceProvider extends ServiceProvider
                 $item->key !== 'solekan-users' || Gate::allows('solekan.users')));
         });
         View::composer(['admin.layouts.app', 'admin.layouts.auth'], static function ($view): void {
-            $mazer = trim((string) config('solekan-admin.assets'), '/');
+            $assets = trim((string) config('solekan-admin.assets'), '/');
+            $exists = static fn (string $path): bool => is_file(public_path($assets.'/'.$path));
+            $rtl = $exists('plugins/global/plugins.bundle.rtl.css') && $exists('css/style.bundle.rtl.css');
+            $css = $rtl
+                ? ['plugins/global/plugins.bundle.rtl.css', 'css/style.bundle.rtl.css']
+                : ['plugins/global/plugins.bundle.css', 'css/style.bundle.css'];
+            $js = ['plugins/global/plugins.bundle.js', 'js/scripts.bundle.js'];
+            $cssReady = $exists($css[0]) && $exists($css[1]);
+            $jsReady = $exists($js[0]) && $exists($js[1]);
             $view->with([
-                'mazer' => $mazer,
-                'rtl' => is_file(public_path($mazer.'/compiled/css/app.rtl.css')),
-                'compiled' => is_file(public_path($mazer.'/compiled/css/app.css')),
+                'adminAssetRoot' => $assets,
+                'adminCss' => $cssReady ? $css : [],
+                'adminJs' => $jsReady ? $js : [],
+                'adminRtl' => $rtl,
+                'adminAssetsReady' => $cssReady && $jsReady,
             ]);
         });
 

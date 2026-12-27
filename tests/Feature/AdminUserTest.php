@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Studiobarg\RolePermission\Infrastructure\Persistence\Models\RoleModel;
@@ -28,13 +29,49 @@ class AdminUserTest extends TestCase
         return $account;
     }
 
-    public function test_auth_pages_use_mazer_views_without_enabling_registration(): void
+    public function test_auth_pages_use_metronic_views_without_enabling_registration(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('ورود به سیستم')->assertSee('id="auth"', false)->assertSee('name="identifier"', false);
+        $this->get(route('login'))->assertOk()->assertSee('ورود به سیستم')->assertSee('id="kt_body"', false)->assertSee('id="auth"', false)->assertSee('name="identifier"', false);
         $this->get(route('password.request'))->assertOk()->assertSee('بازیابی رمز عبور');
         $this->get(route('password.reset', ['token' => 'test-token', 'email' => 'fixture@example.test']))
             ->assertOk()->assertSee('name="token"', false);
         $this->get(route('register'))->assertNotFound();
+    }
+
+    public function test_theme_uses_local_bundle_pair_and_prefers_complete_rtl_pair(): void
+    {
+        $originalPublic = public_path();
+        $fixture = storage_path('framework/testing/admin-theme-'.uniqid('', true));
+        $this->app->usePublicPath($fixture);
+        $root = $fixture.'/backend/assets/';
+        $write = static function (string $path) use ($root): void {
+            File::ensureDirectoryExists(dirname($root.$path));
+            File::put($root.$path, 'test placeholder');
+        };
+
+        try {
+            $this->get(route('login'))->assertOk()->assertDontSee('style.bundle.css', false);
+            foreach (['plugins/global/plugins.bundle.css', 'css/style.bundle.css', 'plugins/global/plugins.bundle.js', 'js/scripts.bundle.js'] as $path) {
+                $write($path);
+            }
+            $write('css/style.bundle.rtl.css');
+            $this->get(route('login'))->assertOk()
+                ->assertSee('backend/assets/plugins/global/plugins.bundle.css', false)
+                ->assertSee('backend/assets/css/style.bundle.css', false)
+                ->assertDontSee('style.bundle.rtl.css', false)
+                ->assertSeeInOrder(['backend/assets/plugins/global/plugins.bundle.js', 'backend/assets/js/scripts.bundle.js'], false);
+            $write('plugins/global/plugins.bundle.rtl.css');
+            $this->get(route('login'))->assertOk()
+                ->assertSee('backend/assets/plugins/global/plugins.bundle.rtl.css', false)
+                ->assertSee('backend/assets/css/style.bundle.rtl.css', false)
+                ->assertDontSee('backend/assets/css/style.bundle.css', false)
+                ->assertDontSee('compiled/js/app.js', false);
+            File::delete($root.'js/scripts.bundle.js');
+            $this->get(route('login'))->assertOk()->assertDontSee('plugins.bundle.js', false);
+        } finally {
+            $this->app->usePublicPath($originalPublic);
+            File::deleteDirectory($fixture);
+        }
     }
 
     public function test_admin_is_guarded_and_only_owner_can_manage_users(): void
@@ -49,7 +86,8 @@ class AdminUserTest extends TestCase
         $this->actingAs($manager)->get(route('admin.dashboard'))->assertOk()->assertDontSee('href="'.route('admin.users.index').'"', false);
         $this->get(route('admin.users.index'))->assertForbidden();
         $owner = $this->account('owner@example.test', 'super admin');
-        $this->actingAs($owner)->get(route('admin.dashboard'))->assertOk()->assertSee('href="'.route('admin.users.index').'"', false);
+        $this->actingAs($owner)->get(route('admin.dashboard'))->assertOk()->assertSee('href="'.route('admin.users.index').'"', false)
+            ->assertSee('id="kt_aside"', false)->assertSee('id="kt_wrapper"', false)->assertSee('id="kt_aside_toggle"', false);
         $this->get(route('admin.users.index'))->assertOk()->assertSee('regular@example.test');
         $this->get(route('admin.users.create'))->assertOk()->assertSee('افزودن کاربر');
         $this->get(route('admin.users.edit', $owner->id))->assertForbidden();

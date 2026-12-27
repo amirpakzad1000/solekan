@@ -1,34 +1,27 @@
-# Solekan — User admin presentation (Mazer 2.3.1)
- 
-Solekan owns all theme markup in its Laravel Blade views. Mazer is MIT-licensed; see [the license](mazer-license.txt). No upstream package or template assets have been modified and nothing is edited in Composer's vendor folder.
+# Solekan — User admin presentation (Metronic 8 Demo 9)
 
-## Local assets (Laragon on Windows)
- 
-The supplied Mazer ZIP contains **source** templates, SCSS and ES modules. A path such as `public/backend/assets/js/mazer.js` is source, not a standalone browser bundle. Do not reference the raw ES module or SCSS directly from Blade. If you already have the built files, skip building.
+Solekan owns its Blade views and connects to the locally licensed Metronic theme. The supplied dist archive contains HTML reference pages for Demo 9, not the required CSS/JS bundles. No proprietary theme source, font, image or bundle is added to the public Git repository. Obtain and use the assets from your own licensed distribution.
 
-Extract the user's Mazer source ZIP into a separate directory (for example `C:\laragon\www\mazer-main`, not inside Laravel). From that source directory run PowerShell:
- 
+## Local assets (Laragon)
+
+Place the complete Metronic Demo 9 **assets folder contents** under `C:\laragon\www\solekan\public\backend\assets` (not `assets/assets`). Preserve the relative paths for any fonts, media and plugin dependencies. Verify these files in PowerShell from the project root:
+
 ```powershell
-npx yarn@1.22.22 install --frozen-lockfile
-npm run build
-npx rtlcss dist/assets/compiled/css/app.css dist/assets/compiled/css/app.rtl.css
-npx rtlcss dist/assets/compiled/css/app-dark.css dist/assets/compiled/css/app-dark.rtl.css
-npx rtlcss dist/assets/compiled/css/auth.css dist/assets/compiled/css/auth.rtl.css
-New-Item -ItemType Directory -Force C:\laragon\www\solekan\public\backend\assets
-Copy-Item -Path dist\assets\* -Destination C:\laragon\www\solekan\public\backend\assets -Recurse -Force
+@(
+  'plugins/global/plugins.bundle.css',
+  'css/style.bundle.css',
+  'plugins/global/plugins.bundle.js',
+  'js/scripts.bundle.js',
+  'plugins/global/plugins.bundle.rtl.css',
+  'css/style.bundle.rtl.css'
+) | ForEach-Object { "{0}: {1}" -f $_, (Test-Path "public/backend/assets/$_") }
 ```
- 
-Use the exact build from your supplied source. The Vite configuration in the ZIP writes the compiled CSS and JS into `dist/assets/compiled`, including relative font/image dependencies. Keep the whole assets tree intact. Expected paths:
 
-- `public/backend/assets/compiled/css/app.rtl.css`
-- `public/backend/assets/compiled/css/app-dark.rtl.css`
-- `public/backend/assets/compiled/css/auth.rtl.css`
-- `public/backend/assets/compiled/js/app.js`
-- `public/backend/assets/static/js/initTheme.js` and other original static/extensions assets
-
-If RTL files are unavailable, the layouts can load the standard compiled CSS, but correct RTL positioning requires the RTL build. Configure a different **relative public asset root** with `SOLEKAN_MAZER_ASSETS` if necessary. No CDN is required.
+The first two are the standard CSS pair; the last two are the matching RTL CSS pair. If both RTL stylesheets exist, they are preferred. If either is missing, the complete standard CSS pair is used (the layout remains Persian but full RTL positioning cannot be guaranteed). The two global JS bundles are required for menus and mobile drawer behavior and load in the documented order. Use the Demo 9 distribution's built files. The delivered HTML references do not include dark-mode RTL bundles, so the previous theme's dark switch is not carried forward. No external CDN or Mazer build is needed. To use another *relative public* root, set `SOLEKAN_ADMIN_ASSETS=backend/assets` in .env. Remove the old MAZER-specific setting if present.
 
 ## Initialize
+
+If already on the previous User integration, only clear the view/config/route caches. For first-time User integration, also install dependencies and initialize the schema/role using non-destructive commands:
 
 ```powershell
 composer install
@@ -41,15 +34,15 @@ php artisan db:seed
 php artisan route:list --path=admin
 ```
 
-The seeder only creates the missing regular `user` role; it never creates an account or resets permissions. If an owner does not yet exist, run `php artisan solekan:admin`. Do not execute the old package demo seeder. Existing users and database data remain unchanged.
+The seeder only creates the missing regular `user` role; it never creates an account or resets permissions. If an owner does not yet exist, run `php artisan solekan:admin`. Do not execute the old package demo seeder.
 
-Routes: `/login`, `/forgot-password`, `/admin/dashboard`, `/admin/users`, `/admin/users/create`, `/admin/users/{uuid}/edit`, `/admin/users/profile`. Login/register/reset/verification POSTs keep the package's original handlers. Public registration remains disabled. Real password reset delivery requires a configured mailer.
+Routes: `/login`, `/forgot-password`, `/admin/dashboard`, `/admin/users`, `/admin/users/create`, `/admin/users/{uuid}/edit`, `/admin/users/profile`. The original User handlers, validation, authorization, pagination and persistence remain unchanged from the User integration. Public registration remains disabled. Real password reset delivery requires a configured mailer.
 
-## Design choices
+## Design and test scope
 
-- Host composition in `routes/admin.php` reuses package handlers and policy checks; the package's broad admin route flag stays false because its resource includes an unimplemented show action and its obsolete profile-write action calls a nonexistent repository method. The latter is replaced by a small, whitelist-based self-profile adapter.
-- The admin dashboard and profile require active, authenticated, verified admin access. Initially only the actual `super admin` role may manage users. No self-demotion via administrative CRUD; self-profile and password have separate actions. More granular RBAC will be wired in the RolePermission phase.
-- For existing accounts, self-service email changes are kept disabled pending a dedicated verified-email change workflow. A real user list and paginator are used; no fake search or metrics. The list uses initials instead of per-row media queries.
-- Override path is `resources/views/vendor/User` (uppercase U as registered by the package). Do not publish and overwrite all User views. Shared admin layout lives in `resources/views/admin`; Common registry is used for the sidebar.
-- The local built Mazer assets were not in GitHub, so automated tests check route/Blade functionality independent of assets, not browser-level pixel matching. Test the final appearance after the prescribed asset preparation.
-- Navigation remains private. The public CI workflow removes it only in an ephemeral runner if the `SOLEKAN_COMPOSER_AUTH` repository secret is absent. The committed manifest and lock remain untouched; set that secret to Composer's JSON authentication object with a read-only token for Navigation to test all 17 packages. Never commit the token, and do not copy private package source/assets to this public repository.
+- Host-owned layout, components and overrides in `resources/views/vendor/User` (uppercase U). The package and vendor code are not modified.
+- Host routes reuse package handlers; the defective unused package routes remain disabled. The self-profile adapter and existing Super Admin guard remain unchanged.
+- The menu uses Common's registry; no demo stats, sample users, placeholder links, fake filters or sample table/auth JS. The Laravel form submit and pagination remain authoritative.
+- Only the essential global bundles load. Commercial template assets stay local. Do not publish the originals to a public repo unless your license expressly allows it.
+- Tests cover server-rendered pages, original user behavior, local asset selection, RTL pair preference and script order. The actual assets are absent from the attached HTML archive; browser-level appearance and mobile behavior require local verification with the user's real bundles.
+- Navigation remains private. The public CI workflow removes it only in an ephemeral runner if the `SOLEKAN_COMPOSER_AUTH` repository secret is absent; the committed manifest and lock remain untouched.

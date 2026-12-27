@@ -1,33 +1,25 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" direction="rtl">
 <head>
     @include('admin.partials.head')
 </head>
-<body>
-@if(is_file(public_path($mazer.'/static/js/initTheme.js')))
-    <script src="{{ asset($mazer.'/static/js/initTheme.js') }}"></script>
-@endif
-<div id="app">
-    <div id="sidebar">@include('admin.partials.sidebar')</div>
-    <div id="main">
-        <header class="mb-3 d-flex align-items-center justify-content-between gap-2">
-            <a href="#" class="burger-btn d-block d-xl-none" aria-label="باز کردن منو"><i class="bi bi-justify fs-3"></i></a>
-            <div class="ms-auto d-flex align-items-center gap-3">
-                <a class="text-decoration-none" href="{{ route('admin.users.profile') }}">{{ auth()->user()->name }}</a>
-                <form method="POST" action="{{ route('logout') }}" class="m-0">
-                    @csrf
-                    <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-box-arrow-right"></i> خروج</button>
-                </form>
-            </div>
-        </header>
-        @if(!$compiled && !$rtl)
-            <div class="alert alert-warning">فایل‌های کامپایل‌شده Mazer در مسیر تنظیم‌شده وجود ندارند. راهنمای <code>docs/admin-user.md</code> را اجرا کنید.</div>
-        @endif
-        @include('admin.partials.messages')
-        @yield('content')
-        <footer class="text-muted small mt-4">
-            <div class="footer clearfix mb-0"><span>{{ config('app.name') }} &copy; {{ now()->year }}</span></div>
-        </footer>
+<body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed aside-fixed aside-secondary-disabled">
+<div class="d-flex flex-column flex-root">
+    <div class="page d-flex flex-row flex-column-fluid">
+        @include('admin.partials.sidebar')
+        <div id="kt_wrapper" class="wrapper d-flex flex-column flex-row-fluid">
+            @include('admin.partials.header')
+            <main id="kt_content" class="content d-flex flex-column flex-column-fluid">
+                <div id="kt_content_container" class="container-xxl">
+                    @include('admin.partials.asset-status')
+                    @include('admin.partials.messages')
+                    @yield('content')
+                </div>
+            </main>
+            <footer id="kt_footer" class="footer py-4 d-flex flex-lg-column">
+                <div class="container-xxl text-muted fs-7">{{ config('app.name') }} &copy; {{ now()->year }}</div>
+            </footer>
+        </div>
     </div>
 </div>
 @include('admin.partials.scripts')
