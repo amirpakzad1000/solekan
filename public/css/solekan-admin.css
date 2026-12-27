@@ -1,0 +1,10 @@
+/* Solekan overrides only; commercial theme bundles are supplied locally. */
+html[lang="fa"] body { font-family: Tahoma, Arial, sans-serif; }
+.solekan-brand { font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.solekan-menu-link { flex-direction: column; gap: .35rem; justify-content: center; text-align: center; }
+.solekan-menu-link .menu-icon { margin: 0; }
+.solekan-menu-label { font-size: .7rem; line-height: 1.5; }
+.solekan-auth { min-height: 100vh; background: #f5f8fa; }
+.solekan-table-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.solekan-table-actions form { margin: 0; }
+.solekan-avatar { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }
